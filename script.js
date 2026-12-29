@@ -2038,27 +2038,6 @@ const CASE_STUDIES = [
     stack: ["Unity", "C#", "URP", "Git LFS"],
   },
   {
-    id: "systemplast",
-    repo: "SystemPlas",
-    name: "System Plast",
-    kicker: "WEB CORPORATIVA",
-    tagline: "Un catálogo industrial que se genera a partir de datos.",
-    art: "factory",
-    status: "dev",
-    live: "https://josemidev1-code.github.io/SystemPlas/",
-    reto: "Presentar el catálogo de System Plast, componentes para inyectoras de plástico, con decenas de fichas técnicas sin mantener cada página a mano.",
-    solucion:
-      "Los productos viven en un único JSON y un script en Python genera todas las fichas HTML. El sitio es estático y se publica con GitHub Pages.",
-    resultado:
-      "21 fichas de producto generadas desde una sola fuente de datos: cambio un dato, vuelvo a generar y se actualiza toda la web.",
-    facts: [
-      ["Fichas generadas", "21"],
-      ["Fuente de datos", "1 JSON"],
-      ["Generador", "Python"],
-    ],
-    stack: ["HTML", "CSS", "JavaScript", "Python"],
-  },
-  {
     id: "nuria",
     repo: "PAGINAWEBNURIA",
     name: "Nuria Cerdá · Abogada",
@@ -4633,11 +4612,10 @@ const RAMAS = [
       "survivor",
       "the fog",
       "unity",
-      "system plast",
       "nuria",
       "museu",
     ],
-    text: "Josemi tiene 7 proyectos reales: JOSEMI-OS (este escritorio), SparkTune (una CLI para optimizar Windows con cambios reversibles), DragonBall Survivor (un juego de navegador), The Fog (un juego de terror en Unity), System Plast (un catálogo web generado desde datos), la web de Nuria Cerdá (un despacho de herencias en Xàtiva) y Museu grec (un portfolio 3D con Three.js). Te abro Proyectos para que veas el reto, la solución y el resultado de cada uno.",
+    text: "Josemi tiene 6 proyectos reales: JOSEMI-OS (este escritorio), SparkTune (una CLI para optimizar Windows con cambios reversibles), DragonBall Survivor (un juego de navegador), The Fog (un juego de terror en Unity), la web de Nuria Cerdá (un despacho de herencias en Xàtiva) y Museu grec (un portfolio 3D con Three.js). Te abro Proyectos para que veas el reto, la solución y el resultado de cada uno.",
     app: "projects",
   },
   {

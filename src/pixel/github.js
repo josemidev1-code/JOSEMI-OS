@@ -1,6 +1,10 @@
 // src/pixel/github.js: datos en directo de GitHub con la API pública, sin clave.
 // Recorrido: navegador → api.github.com → JSON → resumen → pantalla.
-const GITHUB_CACHE_KEY = "josemi-github-v1";
+const GITHUB_CACHE_KEY = "josemi-github-v2";
+const portfolioRepoNames = new Set(
+  ["JOSEMI-OS", ...CASE_STUDIES.map((study) => study.repo)].map((name) => name.toLowerCase()),
+);
+const isPortfolioRepo = (repo) => portfolioRepoNames.has(String(repo.name).toLowerCase());
 const GITHUB_CACHE_MS = 10 * 60 * 1000;
 let githubRequest = null;
 
@@ -8,7 +12,7 @@ function readGithubCache() {
   try {
     const cached = JSON.parse(sessionStorage.getItem(GITHUB_CACHE_KEY) || "null");
     if (cached && Date.now() - cached.at < GITHUB_CACHE_MS && Array.isArray(cached.repos))
-      return cached.repos;
+      return cached.repos.filter(isPortfolioRepo);
   } catch {
     // Sin almacenamiento disponible: se vuelve a pedir.
   }
@@ -34,7 +38,7 @@ function loadGithubRepos() {
     })
     .then((list) => {
       const repos = list
-        .filter((repo) => !repo.fork)
+        .filter((repo) => !repo.fork && isPortfolioRepo(repo))
         .map((repo) => ({
           name: repo.name,
           stars: repo.stargazers_count,
@@ -95,7 +99,7 @@ function paintGithubWidget(box, repos) {
   const s = githubSummary(repos);
   box.setAttribute("aria-busy", "false");
   q(".gh-live__body", box).innerHTML =
-    `<dl class="gh-live__stats"><div><dt>Repos públicos</dt><dd>${s.count}</dd></div><div><dt>Lenguajes más usados</dt><dd class="gh-live__langs">${s.top.join(" · ") || "—"}</dd></div><div><dt>Último cambio</dt><dd class="gh-live__latest">${s.latest ? `${s.latest.name}<small>${githubAgo(s.latest.pushed)}</small>` : "—"}</dd></div></dl><a class="gh-live__link" href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener">VER MI PERFIL ↗</a>`;
+    `<dl class="gh-live__stats"><div><dt>Repos del portfolio</dt><dd>${s.count}</dd></div><div><dt>Lenguajes más usados</dt><dd class="gh-live__langs">${s.top.join(" · ") || "—"}</dd></div><div><dt>Último cambio</dt><dd class="gh-live__latest">${s.latest ? `${s.latest.name}<small>${githubAgo(s.latest.pushed)}</small>` : "—"}</dd></div></dl><a class="gh-live__link" href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener">VER MI PERFIL ↗</a>`;
 }
 
 function failGithubWidget(box) {

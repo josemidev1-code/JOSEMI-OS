@@ -52,3 +52,35 @@ test("La calculadora mantiene precedencia y rechaza operaciones ejecutables", as
     assert.throws(() => context.PixelTools.calculate(input));
   }
 });
+
+test("GitHub muestra solo los repositorios de los casos del portfolio, incluida la caché", async () => {
+  const sources = await Promise.all(
+    ["data/projects", "pixel/github"].map((file) =>
+      readFile(new URL(`../src/${file}.js`, import.meta.url), "utf8"),
+    ),
+  );
+  const repos = [
+    { name: "JOSEMI-OS", stargazers_count: 1, language: "JavaScript", pushed_at: "2026-01-01" },
+    { name: "no-publicado", stargazers_count: 9, language: "Python", pushed_at: "2026-02-01" },
+    { name: "DBSurvivor", fork: true, stargazers_count: 1, pushed_at: "2026-02-01" },
+  ];
+  const storage = new Map();
+  const context = vm.createContext({
+    window: {},
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    sessionStorage: {
+      getItem: (key) => storage.get(key),
+      setItem: (key, value) => storage.set(key, value),
+    },
+    fetch: async () => ({ ok: true, json: async () => repos }),
+  });
+  vm.runInContext(sources.join("\n") + "\nglobalThis.load = loadGithubRepos;", context);
+  assert.equal((await context.load()).map((repo) => repo.name).join(","), "JOSEMI-OS");
+  storage.set(
+    "josemi-github-v2",
+    JSON.stringify({ at: Date.now(), repos: [{ name: "JOSEMI-OS" }, { name: "no-publicado" }] }),
+  );
+  assert.equal((await context.load()).map((repo) => repo.name).join(","), "JOSEMI-OS");
+});

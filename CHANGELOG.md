@@ -2,6 +2,10 @@
 
 Los hitos v1.0.0 y v2.0.0 identifican dos estados reales del historial. Se etiquetan el 23 de octubre de 2026 para facilitar la comparación; no se alteran las fechas de los commits ni se inventa un desarrollo anterior.
 
+## Sin publicar · Selección de proyectos
+
+- El portfolio muestra seis proyectos seleccionados; Inicio, Milo y el widget de GitHub usan esa selección.
+
 ## Sin publicar · Escritorio más claro
 
 - Se retiran motivacion.exe, Monitor del sistema, Papelera, README.md, Habilidades, DAM e IA + software: no hablaban de Josemi o repetían otras ventanas. Su contenido útil (stack, formación DAM y objetivos de aprendizaje) pasa a Sobre mí, con un stack que solo lista tecnologías usadas en los proyectos.
@@ -10,12 +14,12 @@ Los hitos v1.0.0 y v2.0.0 identifican dos estados reales del historial. Se etiqu
 
 ## v3.0.0 · Projectes reals i univers pixel (18 de novembre de 2026)
 
-- Proyectos: siete casos reales (JOSEMI-OS, SparkTune, DragonBall Survivor, The Fog, System Plast, la web de Nuria Cerdá y Museu grec) con reto, solución, resultado, datos y enlaces. Sustituyen a los huecos de «roadmap».
+- Proyectos: casos reales con reto, solución, resultado, datos y enlaces. Sustituyen a los huecos de «roadmap».
 - Widget en directo con la API pública de GitHub: repos públicos, lenguajes más usados y último cambio de cada proyecto, con caché de 10 minutos y aviso si falla.
 - Tipografía pixel art en toda la interfaz: Pixelify Sans y VT323; JetBrains Mono solo para el arte ASCII.
 - Sistema único de iconos en `src/core/pixel-icons.js`: 26 iconos redibujados con paleta cerrada, contorno y luz coherente; favicon generado con el mismo mapa.
 - Intro saltable también en la primera visita.
-- Milo conoce los siete proyectos (respuestas locales y personalidad del Worker).
+- Milo conoce los proyectos publicados (respuestas locales y personalidad del Worker).
 - Rendimiento: scripts con `defer` para no bloquear la primera pintura. En móvil, el contenido de las ventanas deja sitio a Milo.
 
 ## v2.0.0 · Entrega documentada
